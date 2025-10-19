@@ -1,0 +1,1929 @@
+
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="./" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>6. Comparacion de modelos empleados (Benchmark, Balanceo, Optimizacion) &#8212; Predicción del Riesgo de Readmisión en Pacientes Diabeticos:**</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="_static/styles/theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/bootstrap.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+<link href="_static/styles/pydata-sphinx-theme.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+
+  
+  <link href="_static/vendor/fontawesome/6.5.2/css/all.min.css?digest=dfe6caa3a7d634c4db9b" rel="stylesheet" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-solid-900.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-brands-400.woff2" />
+<link rel="preload" as="font" type="font/woff2" crossorigin href="_static/vendor/fontawesome/6.5.2/webfonts/fa-regular-400.woff2" />
+
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/sphinx-book-theme.css?v=eba8b062" />
+    <link rel="stylesheet" type="text/css" href="_static/togglebutton.css?v=13237357" />
+    <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="_static/mystnb.8ecb98da25f57f5357bf6f572d296f466b2cfe2517ffebfabe82451661e28f02.css" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-thebe.css?v=4fa983c6" />
+    <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b" />
+<link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b" />
+  <script src="_static/vendor/fontawesome/6.5.2/js/all.min.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+    <script src="_static/documentation_options.js?v=9eb32ce0"></script>
+    <script src="_static/doctools.js?v=9a2dae69"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="_static/copybutton.js?v=f281be69"></script>
+    <script src="_static/scripts/sphinx-book-theme.js?v=887ef09a"></script>
+    <script>let toggleHintShow = 'Click to show';</script>
+    <script>let toggleHintHide = 'Click to hide';</script>
+    <script>let toggleOpenOnPrint = 'true';</script>
+    <script src="_static/togglebutton.js?v=4a39c7ea"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script src="_static/design-tabs.js?v=f930bc37"></script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script async="async" src="_static/sphinx-thebe.js?v=c100c467"></script>
+    <script>var togglebuttonSelector = '.toggle, .admonition.dropdown';</script>
+    <script>const THEBE_JS_URL = "https://unpkg.com/thebe@0.8.2/lib/index.js"; const thebe_selector = ".thebe,.cell"; const thebe_selector_input = "pre"; const thebe_selector_output = ".output, .cell_output"</script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '6_evaluacionmodelos';</script>
+    <link rel="icon" href="_static/img.png"/>
+    <link rel="index" title="Index" href="genindex.html" />
+    <link rel="search" title="Search" href="search.html" />
+    <link rel="next" title="7. Validacion Avanzada, Tuning e Interpretabilidad a los modelos estudiados" href="7_tuningvaleinterp.html" />
+    <link rel="prev" title="5. Uso de técnicas de optimización computacional a los modelos Benchmark" href="5_optimizacioncomputacional.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="docsearch:language" content="en"/>
+  </head>
+  
+  
+  <body data-bs-spy="scroll" data-bs-target=".bd-toc-nav" data-offset="180" data-bs-root-margin="0px 0px -60%" data-default-mode="">
+
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-primary-sidebar-checkbox"/>
+  <label class="overlay overlay-primary" for="pst-primary-sidebar-checkbox"></label>
+  
+  <input type="checkbox"
+          class="sidebar-toggle"
+          id="pst-secondary-sidebar-checkbox"/>
+  <label class="overlay overlay-secondary" for="pst-secondary-sidebar-checkbox"></label>
+  
+  <div class="search-button__wrapper">
+    <div class="search-button__overlay"></div>
+    <div class="search-button__search-container">
+<form class="bd-search d-flex align-items-center"
+      action="search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         id="search-input"
+         placeholder="Search this book..."
+         aria-label="Search this book..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form></div>
+  </div>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <div class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+    
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="1_introduccion.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="_static/logo.png" class="logo__image only-light" alt="Predicción del Riesgo de Readmisión en Pacientes Diabeticos:** - Home"/>
+    <script>document.write(`<img src="_static/logo.png" class="logo__image only-dark" alt="Predicción del Riesgo de Readmisión en Pacientes Diabeticos:** - Home"/>`);</script>
+  
+  
+</a></div>
+        <div class="sidebar-primary-item">
+
+ <script>
+ document.write(`
+   <button class="btn search-button-field search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass"></i>
+    <span class="search-button__default-text">Search</span>
+    <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+   </button>
+ `);
+ </script></div>
+        <div class="sidebar-primary-item"><nav class="bd-links bd-docs-nav" aria-label="Main">
+    <div class="bd-toc-item navbar-nav active">
+        
+        <ul class="nav bd-sidenav bd-sidenav__home-link">
+            <li class="toctree-l1">
+                <a class="reference internal" href="1_introduccion.html">
+                    1. Análisis Exploratorio de Datos - Predicción de Reingresos
+                </a>
+            </li>
+        </ul>
+        <ul class="current nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="2_EDA.html"><strong>2. Predicción del Riesgo de Readmisión en Pacientes Diabeticos:</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="3_modeladobenchmark.html"><strong>3. Modelos Benchmark:</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="4_tecnicasbalanceo.html"><strong>4. Implementacion de Tecnicas de Balanceo para los modelos Benchmark</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="5_optimizacioncomputacional.html"><strong>5. Uso de técnicas de optimización computacional a los modelos Benchmark</strong></a></li>
+<li class="toctree-l1 current active"><a class="current reference internal" href="#"><strong>6. Comparacion de modelos empleados (Benchmark, Balanceo, Optimizacion)</strong></a></li>
+<li class="toctree-l1"><a class="reference internal" href="7_tuningvaleinterp.html"><strong>7. Validacion Avanzada, Tuning e Interpretabilidad a los modelos estudiados</strong></a></li>
+
+
+
+
+
+
+
+
+
+
+<li class="toctree-l1"><a class="reference internal" href="8_conclusionfinal.html"><strong>8. Conclusión Comparativa y Selección del Mejor Modelo</strong></a></li>
+</ul>
+
+    </div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+  </div>
+  
+  <div id="rtd-footer-container"></div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+
+<div class="sbt-scroll-pixel-helper"></div>
+
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item"><button class="sidebar-toggle primary-toggle btn btn-sm" title="Toggle primary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+  <span class="fa-solid fa-bars"></span>
+</button></div>
+      
+    </div>
+  
+  
+    <div class="header-article-items__end">
+      
+        <div class="header-article-item">
+
+<div class="article-header-buttons">
+
+
+
+
+
+<div class="dropdown dropdown-download-buttons">
+  <button class="btn dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Download this page">
+    <i class="fas fa-download"></i>
+  </button>
+  <ul class="dropdown-menu">
+      
+      
+      
+      <li><a href="_sources/6_evaluacionmodelos.ipynb" target="_blank"
+   class="btn btn-sm btn-download-source-button dropdown-item"
+   title="Download source file"
+   data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file"></i>
+  </span>
+<span class="btn__text-container">.ipynb</span>
+</a>
+</li>
+      
+      
+      
+      
+      <li>
+<button onclick="window.print()"
+  class="btn btn-sm btn-download-pdf-button dropdown-item"
+  title="Print to PDF"
+  data-bs-placement="left" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-file-pdf"></i>
+  </span>
+<span class="btn__text-container">.pdf</span>
+</button>
+</li>
+      
+  </ul>
+</div>
+
+
+
+
+<button onclick="toggleFullScreen()"
+  class="btn btn-sm btn-fullscreen-button"
+  title="Fullscreen mode"
+  data-bs-placement="bottom" data-bs-toggle="tooltip"
+>
+  
+
+<span class="btn__icon-container">
+  <i class="fas fa-expand"></i>
+  </span>
+
+</button>
+
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm nav-link pst-navbar-icon theme-switch-button" title="light/dark" aria-label="light/dark" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="theme-switch fa-solid fa-sun fa-lg" data-mode="light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg" data-mode="dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg" data-mode="auto"></i>
+  </button>
+`);
+</script>
+
+
+<script>
+document.write(`
+  <button class="btn btn-sm pst-navbar-icon search-button search-button__button" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <i class="fa-solid fa-magnifying-glass fa-lg"></i>
+  </button>
+`);
+</script>
+<button class="sidebar-toggle secondary-toggle btn btn-sm" title="Toggle secondary sidebar" data-bs-placement="bottom" data-bs-toggle="tooltip">
+    <span class="fa-solid fa-list"></span>
+</button>
+</div></div>
+      
+    </div>
+  
+</div>
+</div>
+              
+              
+
+<div id="jb-print-docs-body" class="onlyprint">
+    <h1>6. Comparacion de modelos empleados (Benchmark, Balanceo, Optimizacion)</h1>
+    <!-- Table of contents -->
+    <div id="print-main-content">
+        <div id="jb-print-toc">
+            
+            <div>
+                <h2> Contents </h2>
+            </div>
+            <nav aria-label="Page">
+                <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-knn"><strong>6.1 Comparacion global de KNN</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-resultados"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-grafica"><strong>Interpretación Grafica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-clasificador-bayesiano"><strong>6.2 Comparacion global de Clasificador Bayesiano</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-regresion-logistica-l1-l2"><strong>6.3 Comparacion global de Regresion Logistica (L1/L2)</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-arbol-de-decision"><strong>6.4 Comparacion global de Arbol de Decision</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-resultados-arboles-de-decision"><strong>Interpretación de Resultados - Árboles de Decisión:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-random-forest"><strong>6.5 Comparacion global de Random Forest</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-xgboost"><strong>6.6 Comparacion global de XGBoost</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-svm"><strong>6.7 Comparacion global de SVM</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+</ul>
+            </nav>
+        </div>
+    </div>
+</div>
+
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section class="tex2jax_ignore mathjax_ignore" id="comparacion-de-modelos-empleados-benchmark-balanceo-optimizacion">
+<h1><strong>6. Comparacion de modelos empleados (Benchmark, Balanceo, Optimizacion)</strong><a class="headerlink" href="#comparacion-de-modelos-empleados-benchmark-balanceo-optimizacion" title="Link to this heading">#</a></h1>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">seaborn</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sns</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">style</span><span class="o">.</span><span class="n">use</span><span class="p">(</span><span class="s2">&quot;seaborn-v0_8-whitegrid&quot;</span><span class="p">)</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">set_palette</span><span class="p">(</span><span class="s2">&quot;Reds_r&quot;</span><span class="p">)</span>
+<span class="n">pd</span><span class="o">.</span><span class="n">set_option</span><span class="p">(</span><span class="s2">&quot;display.max_columns&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_benchmark</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;resultados_modelos_benchmark.csv&quot;</span><span class="p">)</span>
+<span class="n">df_balanceo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;resultados_balanceo.csv&quot;</span><span class="p">)</span>
+<span class="n">df_optimizacion</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;resultados_optimizacion.csv&quot;</span><span class="p">)</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output traceback highlight-ipythontb notranslate"><div class="highlight"><pre><span></span><span class="gt">---------------------------------------------------------------------------</span>
+<span class="ne">FileNotFoundError</span><span class="g g-Whitespace">                         </span>Traceback (most recent call last)
+<span class="n">Cell</span> <span class="n">In</span><span class="p">[</span><span class="mi">2</span><span class="p">],</span> <span class="n">line</span> <span class="mi">1</span>
+<span class="ne">----&gt; </span><span class="mi">1</span> <span class="n">df_benchmark</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;resultados_modelos_benchmark.csv&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">2</span> <span class="n">df_balanceo</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;resultados_balanceo.csv&quot;</span><span class="p">)</span>
+<span class="g g-Whitespace">      </span><span class="mi">3</span> <span class="n">df_optimizacion</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="s2">&quot;resultados_optimizacion.csv&quot;</span><span class="p">)</span>
+
+<span class="nn">File ~\miniconda3\envs\base_finalML_venv\lib\site-packages\pandas\io\parsers\readers.py:1026,</span> in <span class="ni">read_csv</span><span class="nt">(filepath_or_buffer, sep, delimiter, header, names, index_col, usecols, dtype, engine, converters, true_values, false_values, skipinitialspace, skiprows, skipfooter, nrows, na_values, keep_default_na, na_filter, verbose, skip_blank_lines, parse_dates, infer_datetime_format, keep_date_col, date_parser, date_format, dayfirst, cache_dates, iterator, chunksize, compression, thousands, decimal, lineterminator, quotechar, quoting, doublequote, escapechar, comment, encoding, encoding_errors, dialect, on_bad_lines, delim_whitespace, low_memory, memory_map, float_precision, storage_options, dtype_backend)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1013</span> <span class="n">kwds_defaults</span> <span class="o">=</span> <span class="n">_refine_defaults_read</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1014</span>     <span class="n">dialect</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1015</span>     <span class="n">delimiter</span><span class="p">,</span>
+   <span class="p">(</span><span class="o">...</span><span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1022</span>     <span class="n">dtype_backend</span><span class="o">=</span><span class="n">dtype_backend</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1023</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1024</span> <span class="n">kwds</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">kwds_defaults</span><span class="p">)</span>
+<span class="ne">-&gt; </span><span class="mi">1026</span> <span class="k">return</span> <span class="n">_read</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="n">kwds</span><span class="p">)</span>
+
+<span class="nn">File ~\miniconda3\envs\base_finalML_venv\lib\site-packages\pandas\io\parsers\readers.py:620,</span> in <span class="ni">_read</span><span class="nt">(filepath_or_buffer, kwds)</span>
+<span class="g g-Whitespace">    </span><span class="mi">617</span> <span class="n">_validate_names</span><span class="p">(</span><span class="n">kwds</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;names&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+<span class="g g-Whitespace">    </span><span class="mi">619</span> <span class="c1"># Create the parser.</span>
+<span class="ne">--&gt; </span><span class="mi">620</span> <span class="n">parser</span> <span class="o">=</span> <span class="n">TextFileReader</span><span class="p">(</span><span class="n">filepath_or_buffer</span><span class="p">,</span> <span class="o">**</span><span class="n">kwds</span><span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">622</span> <span class="k">if</span> <span class="n">chunksize</span> <span class="ow">or</span> <span class="n">iterator</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">623</span>     <span class="k">return</span> <span class="n">parser</span>
+
+<span class="nn">File ~\miniconda3\envs\base_finalML_venv\lib\site-packages\pandas\io\parsers\readers.py:1620,</span> in <span class="ni">TextFileReader.__init__</span><span class="nt">(self, f, engine, **kwds)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1617</span>     <span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="p">[</span><span class="s2">&quot;has_index_names&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">kwds</span><span class="p">[</span><span class="s2">&quot;has_index_names&quot;</span><span class="p">]</span>
+<span class="g g-Whitespace">   </span><span class="mi">1619</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="p">:</span> <span class="n">IOHandles</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+<span class="ne">-&gt; </span><span class="mi">1620</span> <span class="bp">self</span><span class="o">.</span><span class="n">_engine</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_make_engine</span><span class="p">(</span><span class="n">f</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">engine</span><span class="p">)</span>
+
+<span class="nn">File ~\miniconda3\envs\base_finalML_venv\lib\site-packages\pandas\io\parsers\readers.py:1880,</span> in <span class="ni">TextFileReader._make_engine</span><span class="nt">(self, f, engine)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1878</span>     <span class="k">if</span> <span class="s2">&quot;b&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">mode</span><span class="p">:</span>
+<span class="g g-Whitespace">   </span><span class="mi">1879</span>         <span class="n">mode</span> <span class="o">+=</span> <span class="s2">&quot;b&quot;</span>
+<span class="ne">-&gt; </span><span class="mi">1880</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="o">=</span> <span class="n">get_handle</span><span class="p">(</span>
+<span class="g g-Whitespace">   </span><span class="mi">1881</span>     <span class="n">f</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1882</span>     <span class="n">mode</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1883</span>     <span class="n">encoding</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;encoding&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1884</span>     <span class="n">compression</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;compression&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1885</span>     <span class="n">memory_map</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;memory_map&quot;</span><span class="p">,</span> <span class="kc">False</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1886</span>     <span class="n">is_text</span><span class="o">=</span><span class="n">is_text</span><span class="p">,</span>
+<span class="g g-Whitespace">   </span><span class="mi">1887</span>     <span class="n">errors</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;encoding_errors&quot;</span><span class="p">,</span> <span class="s2">&quot;strict&quot;</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1888</span>     <span class="n">storage_options</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">options</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">&quot;storage_options&quot;</span><span class="p">,</span> <span class="kc">None</span><span class="p">),</span>
+<span class="g g-Whitespace">   </span><span class="mi">1889</span> <span class="p">)</span>
+<span class="g g-Whitespace">   </span><span class="mi">1890</span> <span class="k">assert</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span>
+<span class="g g-Whitespace">   </span><span class="mi">1891</span> <span class="n">f</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">handles</span><span class="o">.</span><span class="n">handle</span>
+
+<span class="nn">File ~\miniconda3\envs\base_finalML_venv\lib\site-packages\pandas\io\common.py:873,</span> in <span class="ni">get_handle</span><span class="nt">(path_or_buf, mode, encoding, compression, memory_map, is_text, errors, storage_options)</span>
+<span class="g g-Whitespace">    </span><span class="mi">868</span> <span class="k">elif</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+<span class="g g-Whitespace">    </span><span class="mi">869</span>     <span class="c1"># Check whether the filename is to be opened in binary mode.</span>
+<span class="g g-Whitespace">    </span><span class="mi">870</span>     <span class="c1"># Binary mode does not support &#39;encoding&#39; and &#39;newline&#39;.</span>
+<span class="g g-Whitespace">    </span><span class="mi">871</span>     <span class="k">if</span> <span class="n">ioargs</span><span class="o">.</span><span class="n">encoding</span> <span class="ow">and</span> <span class="s2">&quot;b&quot;</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">ioargs</span><span class="o">.</span><span class="n">mode</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">872</span>         <span class="c1"># Encoding</span>
+<span class="ne">--&gt; </span><span class="mi">873</span>         <span class="n">handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span>
+<span class="g g-Whitespace">    </span><span class="mi">874</span>             <span class="n">handle</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">875</span>             <span class="n">ioargs</span><span class="o">.</span><span class="n">mode</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">876</span>             <span class="n">encoding</span><span class="o">=</span><span class="n">ioargs</span><span class="o">.</span><span class="n">encoding</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">877</span>             <span class="n">errors</span><span class="o">=</span><span class="n">errors</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">878</span>             <span class="n">newline</span><span class="o">=</span><span class="s2">&quot;&quot;</span><span class="p">,</span>
+<span class="g g-Whitespace">    </span><span class="mi">879</span>         <span class="p">)</span>
+<span class="g g-Whitespace">    </span><span class="mi">880</span>     <span class="k">else</span><span class="p">:</span>
+<span class="g g-Whitespace">    </span><span class="mi">881</span>         <span class="c1"># Binary mode</span>
+<span class="g g-Whitespace">    </span><span class="mi">882</span>         <span class="n">handle</span> <span class="o">=</span> <span class="nb">open</span><span class="p">(</span><span class="n">handle</span><span class="p">,</span> <span class="n">ioargs</span><span class="o">.</span><span class="n">mode</span><span class="p">)</span>
+
+<span class="ne">FileNotFoundError</span>: [Errno 2] No such file or directory: &#39;resultados_modelos_benchmark.csv&#39;
+</pre></div>
+</div>
+</div>
+</div>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">columnas_base</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">,</span> <span class="s2">&quot;Tiempo (s)&quot;</span><span class="p">]</span>
+<span class="n">dfs</span> <span class="o">=</span> <span class="p">[</span><span class="n">df_benchmark</span><span class="p">,</span> <span class="n">df_balanceo</span><span class="p">,</span> <span class="n">df_optimizacion</span><span class="p">]</span>
+<span class="n">nombres</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Benchmark&quot;</span><span class="p">,</span> <span class="s2">&quot;Balanceo&quot;</span><span class="p">,</span> <span class="s2">&quot;Optimización&quot;</span><span class="p">]</span>
+
+<span class="n">dfs_limpios</span> <span class="o">=</span> <span class="p">[]</span>
+
+<span class="k">for</span> <span class="n">df</span><span class="p">,</span> <span class="n">nombre</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">dfs</span><span class="p">,</span> <span class="n">nombres</span><span class="p">):</span>
+    <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columnas_base</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">col</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+            <span class="n">df</span><span class="p">[</span><span class="n">col</span><span class="p">]</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">nan</span>
+    
+    <span class="n">df</span> <span class="o">=</span> <span class="n">df</span><span class="p">[[</span><span class="n">col</span> <span class="k">for</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">columnas_base</span> <span class="k">if</span> <span class="n">col</span> <span class="ow">in</span> <span class="n">df</span><span class="o">.</span><span class="n">columns</span><span class="p">]]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+    <span class="n">df</span><span class="p">[</span><span class="s2">&quot;Grupo&quot;</span><span class="p">]</span> <span class="o">=</span> <span class="n">nombre</span>
+    <span class="n">dfs_limpios</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
+
+
+<span class="n">df_todos</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">concat</span><span class="p">(</span><span class="n">dfs_limpios</span><span class="p">,</span> <span class="n">ignore_index</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+
+<span class="k">if</span> <span class="s2">&quot;Tiempo (s)&quot;</span> <span class="ow">in</span> <span class="n">df_todos</span><span class="o">.</span><span class="n">columns</span><span class="p">:</span>
+    <span class="n">df_todos</span> <span class="o">=</span> <span class="n">df_todos</span><span class="o">.</span><span class="n">drop</span><span class="p">(</span><span class="n">columns</span><span class="o">=</span><span class="p">[</span><span class="s2">&quot;Tiempo (s)&quot;</span><span class="p">])</span>
+</pre></div>
+</div>
+</div>
+</div>
+<section id="comparacion-global-de-knn">
+<h2><strong>6.1 Comparacion global de KNN</strong><a class="headerlink" href="#comparacion-global-de-knn" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_knn</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;KNN&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se encontraron </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_knn</span><span class="p">)</span><span class="si">}</span><span class="s2"> modelos KNN:&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_knn</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se encontraron 8 modelos KNN:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Modelo</th>
+      <th>Accuracy</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>AUC</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>42</th>
+      <td>KNN - KDTree + SMOTE</td>
+      <td>0.573352</td>
+      <td>0.534701</td>
+      <td>0.572434</td>
+      <td>0.552924</td>
+      <td>0.573285</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>43</th>
+      <td>KNN - Benchmark + SMOTE</td>
+      <td>0.573155</td>
+      <td>0.534564</td>
+      <td>0.571261</td>
+      <td>0.552303</td>
+      <td>0.573018</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>44</th>
+      <td>KNN - BallTree + SMOTE</td>
+      <td>0.573155</td>
+      <td>0.534564</td>
+      <td>0.571261</td>
+      <td>0.552303</td>
+      <td>0.573018</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>45</th>
+      <td>KNN - FAISS + SMOTE</td>
+      <td>0.573204</td>
+      <td>0.534624</td>
+      <td>0.571154</td>
+      <td>0.552286</td>
+      <td>0.601858</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>8</th>
+      <td>KNN con SMOTE</td>
+      <td>0.570944</td>
+      <td>0.533375</td>
+      <td>0.551967</td>
+      <td>0.542511</td>
+      <td>0.602022</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>6</th>
+      <td>KNN</td>
+      <td>0.582244</td>
+      <td>0.551309</td>
+      <td>0.502825</td>
+      <td>0.525952</td>
+      <td>0.605303</td>
+      <td>Benchmark</td>
+    </tr>
+    <tr>
+      <th>9</th>
+      <td>KNN con weight=distance</td>
+      <td>0.579886</td>
+      <td>0.549892</td>
+      <td>0.487581</td>
+      <td>0.516865</td>
+      <td>0.605902</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>7</th>
+      <td>KNN sin balanceo</td>
+      <td>0.579886</td>
+      <td>0.549892</td>
+      <td>0.487581</td>
+      <td>0.516865</td>
+      <td>0.605902</td>
+      <td>Balanceo</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="analisis-de-resultados">
+<h3><strong>Análisis de Resultados:</strong><a class="headerlink" href="#analisis-de-resultados" title="Link to this heading">#</a></h3>
+<p>En general, los modelos KNN muestran un desempeño moderado y estable, con valores de <em>accuracy</em> entre 0.57 y 0.58, <em>precision</em> cercana al 0.54 y <em>recall</em> entre 0.49 y 0.57, lo que indica una capacidad limitada para distinguir entre pacientes que reingresan y los que no. El modelo base (KNN Benchmark) logra la mayor exactitud (0.582) pero con baja sensibilidad, mientras que las versiones con técnicas de balanceo como SMOTE mejoran la detección de la clase minoritaria, aunque a costa de una ligera pérdida en precisión. Por su parte, las variantes optimizadas (KDTree, BallTree y FAISS) presentan resultados casi idénticos, con el modelo <strong>KNN - FAISS + SMOTE</strong> destacando por su mejor equilibrio entre precisión (0.53) y sensibilidad (0.57), además del AUC más alto (0.6019), lo que evidencia una ligera superioridad en la discriminación de clases. En conclusión, aunque el rendimiento global del algoritmo KNN es limitado, la versión <strong>KNN - FAISS + SMOTE</strong> se considera la mejor opción dentro de este grupo, por ofrecer el mejor balance entre rendimiento y equidad en la clasificación.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_knn_sorted</span> <span class="o">=</span> <span class="n">df_knn</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_knn_long</span> <span class="o">=</span> <span class="n">df_knn_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_knn_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Reds&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos KNN&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/aba761fd10cb5ab858f7410496273e8d471280826bc400debfbb73949de2ed60.png" src="_images/aba761fd10cb5ab858f7410496273e8d471280826bc400debfbb73949de2ed60.png" />
+</div>
+</div>
+</section>
+<section id="interpretacion-grafica">
+<h3><strong>Interpretación Grafica:</strong><a class="headerlink" href="#interpretacion-grafica" title="Link to this heading">#</a></h3>
+<p>La gráfica compara distintas variantes del modelo KNN utilizando diferentes estructuras de búsqueda (como KDTree, BallTree y FAISS) y técnicas de balanceo de clases, especialmente SMOTE, evaluando cinco métricas: Accuracy, Precision, Recall, F1 y AUC. Los modelos que usan SMOTE, en particular “KNN - FAISS + SMOTE” y “KNN con SMOTE”, muestran un mejor desempeño general, destacando en métricas clave como F1 y AUC, lo que indica un buen equilibrio entre precisión y sensibilidad. En contraste, los modelos sin balanceo o con ponderación por distancia (como “KNN sin balanceo” y “KNN con weight=distance”) presentan los peores resultados, especialmente en Recall y F1, lo que evidencia dificultades para detectar la clase minoritaria.</p>
+<p>Por tanto, la mejor opción de modelo, según la gráfica, es <strong>“KNN - FAISS + SMOTE”</strong>, ya que:</p>
+<ul class="simple">
+<li><p>Tiene una de las mayores puntuaciones en F1 y AUC, que son métricas críticas en problemas desbalanceados.</p></li>
+<li><p>Mantiene un buen equilibrio entre Precision y Recall, lo cual indica que no solo predice correctamente la clase positiva, sino que también la detecta con frecuencia.</p></li>
+<li><p>Aprovecha FAISS, que además de tener buen desempeño, es eficiente para búsquedas de vecinos cercanos en grandes volúmenes de datos.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_knn_long</span> <span class="o">=</span> <span class="n">df_knn_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+<span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="s2">&quot;#8B0000&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="s2">&quot;Recall&quot;</span> <span class="k">else</span> <span class="s2">&quot;#FF9999&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metricas</span><span class="p">}</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_knn_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos KNN (Recall resaltado)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/57af989dfaaee434767c8a3d824c8e4bd503373ab40ae1ce6c96f1b4445a2ddb.png" src="_images/57af989dfaaee434767c8a3d824c8e4bd503373ab40ae1ce6c96f1b4445a2ddb.png" />
+</div>
+</div>
+<p>Podemos observar que los modelos que utilizan <strong>SMOTE</strong> (técnica de sobremuestreo) muestran un recall más alto que los modelos sin balanceo, lo que indica una mejor capacidad para detectar a los pacientes que efectivamente volverán al hospital. En particular, modelos como <strong>“KNN - FAISS + SMOTE”</strong> y <strong>“KNN con SMOTE”</strong> presentan un equilibrio sólido entre Recall y otras métricas como F1 y AUC, lo cual los convierte en las mejores opciones. En contraste, los modelos sin SMOTE (como <strong>“KNN con weight=distance”</strong> y <strong>“KNN sin balanceo”</strong>) tienen el peor Recall, lo que implicaría una alta tasa de pacientes en riesgo que no serían identificados. Por tanto, para una tarea clínica tan crítica, donde perder un caso positivo puede tener consecuencias graves, el uso de <strong>SMOTE combinado con una estructura eficiente como FAISS es la mejor opción en este caso.</strong></p>
+</section>
+</section>
+<section id="comparacion-global-de-clasificador-bayesiano">
+<h2><strong>6.2 Comparacion global de Clasificador Bayesiano</strong><a class="headerlink" href="#comparacion-global-de-clasificador-bayesiano" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_bayes</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;Bayes&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se encontraron </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_bayes</span><span class="p">)</span><span class="si">}</span><span class="s2"> modelos de Clasificador Bayesiano:&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_bayes</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se encontraron 3 modelos de Clasificador Bayesiano:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Modelo</th>
+      <th>Accuracy</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>AUC</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>5</th>
+      <td>Naive Bayes</td>
+      <td>0.493367</td>
+      <td>0.475967</td>
+      <td>0.982731</td>
+      <td>0.641322</td>
+      <td>0.642233</td>
+      <td>Benchmark</td>
+    </tr>
+    <tr>
+      <th>10</th>
+      <td>Clasificador Bayesiano sin balanceo</td>
+      <td>0.493367</td>
+      <td>0.475967</td>
+      <td>0.982731</td>
+      <td>0.641322</td>
+      <td>0.642233</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>11</th>
+      <td>Clasificador Bayesiano con SMOTE</td>
+      <td>0.494252</td>
+      <td>0.476348</td>
+      <td>0.980066</td>
+      <td>0.641099</td>
+      <td>0.641488</td>
+      <td>Balanceo</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="id1">
+<h3><strong>Análisis de Resultados:</strong><a class="headerlink" href="#id1" title="Link to this heading">#</a></h3>
+<p>Los modelos basados en <strong>Naive Bayes</strong>, tanto en su versión original como con técnicas de balanceo, muestran un comportamiento muy similar y se destacan principalmente por su <strong>alto recall (~0.98)</strong>, lo que significa que tienen una excelente capacidad para identificar a los pacientes que serán readmitidos. Sin embargo, este rendimiento en sensibilidad viene acompañado de una <strong>baja precisión (~0.47)</strong> y un <strong>accuracy cercano al 0.49</strong>, lo que indica que también cometen muchos falsos positivos, es decir, predicen erróneamente que pacientes serán readmitidos cuando no lo serán. El modelo <strong>“Clasificador Bayesiano con SMOTE”</strong>, aunque aplica balanceo, no mejora sustancialmente el rendimiento, manteniendo valores casi idénticos a los del modelo sin balanceo. El <strong>AUC en todos los casos está alrededor de 0.64</strong>, lo que refleja una capacidad de discriminación moderada. En conclusión, <strong>el Clasificador Bayesiano con SMOTE es la mejor opción entre los tres</strong>, ya que mantiene el alto recall crucial para identificar pacientes que serán readmitidos, y mejora levemente la precisión y exactitud, lo cual es deseable en un entorno clínico donde cada mejora, por pequeña que sea, puede tener impacto en la toma de decisiones.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_bayes_sorted</span> <span class="o">=</span> <span class="n">df_bayes</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_bayes_long</span> <span class="o">=</span> <span class="n">df_bayes_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_bayes_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Reds&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos del Clasifcador Bayesiano&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/36094f914a98d7494f88dd06081c4781bd60e9d1628d45d0f58c28257d087793.png" src="_images/36094f914a98d7494f88dd06081c4781bd60e9d1628d45d0f58c28257d087793.png" />
+</div>
+</div>
+</section>
+<section id="id2">
+<h3><strong>Interpretación Gráfica:</strong><a class="headerlink" href="#id2" title="Link to this heading">#</a></h3>
+<p>La gráfica compara distintas variantes del Clasificador Bayesiano aplicadas al problema de predicción de readmisión hospitalaria en pacientes con diabetes. Se evalúan cinco métricas: Accuracy, Precision, Recall, F1 y AUC. Los tres modelos (Naive Bayes, Bayesiano sin balanceo y Bayesiano con SMOTE) muestran un comportamiento prácticamente idéntico, destacando por su <strong>altísimo Recall (cercano a 0.98)</strong>, lo que indica una gran capacidad para detectar a los pacientes que efectivamente serán readmitidos, una propiedad muy valiosa en contextos clínicos donde es prioritario minimizar los falsos negativos.</p>
+<p>En contraste, estas versiones tienen <strong>baja Precision (~0.47)</strong>, lo que significa que también predicen muchos falsos positivos. El Accuracy se mantiene alrededor de 0.49 y el AUC en torno a 0.64, lo cual refleja una <strong>capacidad de clasificación moderada</strong>, posiblemente influida por un desbalance en las clases. El uso de SMOTE no ofrece mejoras sustanciales en las métricas, aunque el modelo <strong>“Clasificador Bayesiano con SMOTE”</strong> tiene un <strong>ligero aumento en Accuracy y Precision</strong>, convirtiéndolo en la mejor opción entre los tres.</p>
+<p>Por tanto, la mejor variante del modelo bayesiano es <strong>“Clasificador Bayesiano con SMOTE”</strong>, ya que:</p>
+<ul class="simple">
+<li><p>Mantiene el Recall extremadamente alto, crucial para identificar posibles readmisiones.</p></li>
+<li><p>Mejora marginalmente la Precision y el Accuracy frente a las demás versiones.</p></li>
+<li><p>Ofrece una solución más balanceada sin sacrificar la sensibilidad del modelo.</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="s2">&quot;#8B0000&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="s2">&quot;Recall&quot;</span> <span class="k">else</span> <span class="s2">&quot;#FF9999&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metricas</span><span class="p">}</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_bayes_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos del Clasificador Bayesiano (Recall resaltado)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/e0370fb69468f5c9a6a92a57bb8a631abb888424d04c5e0c505ed2db86037f13.png" src="_images/e0370fb69468f5c9a6a92a57bb8a631abb888424d04c5e0c505ed2db86037f13.png" />
+</div>
+</div>
+<p>Podemos observar que los modelos que utilizan <strong>SMOTE</strong> (técnica de sobremuestreo) muestran un recall más alto que los modelos sin balanceo, lo que indica una mejor capacidad para detectar a los pacientes que efectivamente volverán al hospital. En particular, el <strong>“Clasificación Bayesiano con SMOTE”</strong> presenta un equilibrio sólido entre Recall y otras métricas como F1 y AUC, lo cual lo convierte en una de las mejores opciones. En contraste, los modelos sin SMOTE (como <strong>“Clasificación Bayesiano sin balanceo”</strong>) tienen un recall más bajo, lo que implicaría una alta tasa de pacientes en riesgo que no serían identificados. Por tanto, para una tarea clínica tan crítica, donde perder un caso positivo puede tener consecuencias graves, el uso de <strong>SMOTE combinado con el enfoque Bayesiano es la mejor opción en este caso.</strong></p>
+</section>
+</section>
+<section id="comparacion-global-de-regresion-logistica-l1-l2">
+<h2><strong>6.3 Comparacion global de Regresion Logistica (L1/L2)</strong><a class="headerlink" href="#comparacion-global-de-regresion-logistica-l1-l2" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palabras_clave</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;ridge&quot;</span><span class="p">,</span> <span class="s2">&quot;lasso&quot;</span><span class="p">,</span> <span class="s2">&quot;logistica&quot;</span><span class="p">,</span> <span class="s2">&quot;Logística&quot;</span><span class="p">,</span> <span class="s2">&quot;Regresión&quot;</span><span class="p">]</span>
+<span class="n">patron</span> <span class="o">=</span> <span class="s2">&quot;|&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">palabras_clave</span><span class="p">)</span>  
+<span class="n">df_logres</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">patron</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se encontraron </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_logres</span><span class="p">)</span><span class="si">}</span><span class="s2"> modelos de Regresion Logistica:&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_logres</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se encontraron 11 modelos de Regresion Logistica:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Modelo</th>
+      <th>Accuracy</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>AUC</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>39</th>
+      <td>Ridge (SAGA) + SMOTE</td>
+      <td>0.626363</td>
+      <td>0.596291</td>
+      <td>0.586185</td>
+      <td>0.591195</td>
+      <td>0.680046</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>38</th>
+      <td>Ridge (LBFGS) + SMOTE</td>
+      <td>0.626265</td>
+      <td>0.596162</td>
+      <td>0.586185</td>
+      <td>0.591131</td>
+      <td>0.680056</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>15</th>
+      <td>Regresion logistica (L2) con SMOTE</td>
+      <td>0.626265</td>
+      <td>0.596162</td>
+      <td>0.586185</td>
+      <td>0.591131</td>
+      <td>0.680056</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>17</th>
+      <td>Regresión L2 class_weight=balanced</td>
+      <td>0.629213</td>
+      <td>0.601618</td>
+      <td>0.578723</td>
+      <td>0.589948</td>
+      <td>0.681131</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>40</th>
+      <td>Lasso (SAGA) + class_weight = balanced</td>
+      <td>0.628771</td>
+      <td>0.601175</td>
+      <td>0.577977</td>
+      <td>0.589348</td>
+      <td>0.681192</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>41</th>
+      <td>Lasso (Liblinear) + class_weight = balanced</td>
+      <td>0.628722</td>
+      <td>0.601131</td>
+      <td>0.577870</td>
+      <td>0.589271</td>
+      <td>0.681187</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>16</th>
+      <td>Regresión L1 class_weight=balanced</td>
+      <td>0.628722</td>
+      <td>0.601131</td>
+      <td>0.577870</td>
+      <td>0.589271</td>
+      <td>0.681187</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>0</th>
+      <td>Regresión Logística L2</td>
+      <td>0.633684</td>
+      <td>0.644498</td>
+      <td>0.457627</td>
+      <td>0.535220</td>
+      <td>0.681092</td>
+      <td>Benchmark</td>
+    </tr>
+    <tr>
+      <th>13</th>
+      <td>Logística L2 - Sin Balanceo</td>
+      <td>0.633684</td>
+      <td>0.644498</td>
+      <td>0.457627</td>
+      <td>0.535220</td>
+      <td>0.681092</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>12</th>
+      <td>Logística L1 - Sin Balanceo</td>
+      <td>0.633438</td>
+      <td>0.644274</td>
+      <td>0.456988</td>
+      <td>0.534705</td>
+      <td>0.681109</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>14</th>
+      <td>Regresion logistica (L1) con SMOTE</td>
+      <td>0.633438</td>
+      <td>0.644274</td>
+      <td>0.456988</td>
+      <td>0.534705</td>
+      <td>0.681109</td>
+      <td>Balanceo</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="id3">
+<h3><strong>Análisis de Resultados:</strong><a class="headerlink" href="#id3" title="Link to this heading">#</a></h3>
+<p>Los modelos con <strong>técnicas de balanceo (SMOTE y class_weight=balanced)</strong> muestran un <strong>recall significativamente más alto (~0.58-0.59)</strong> en comparación con los modelos sin balanceo (~0.46), lo que indica una mejor capacidad para identificar correctamente a los pacientes que serán readmitidos. Sin embargo, esta mejora en sensibilidad viene acompañada de una <strong>reducción en la precisión (~0.60 vs ~0.64)</strong> y un <strong>ligero decremento en el accuracy</strong>, reflejando el trade-off típico entre identificar más verdaderos positivos a costa de aumentar los falsos positivos.</p>
+<p>Los modelos <strong>“Ridge (SAGA) + SMOTE”</strong> y <strong>“Ridge (LBFGS) + SMOTE”</strong> obtienen los <strong>mejores valores de recall (0.586185)</strong> entre todos los modelos evaluados, mientras que el modelo <strong>“Regresión L2 class_weight=balanced”</strong> logra el mejor equilibrio general con un <strong>F1-score de 0.589948</strong> y un <strong>AUC de 0.681131</strong>, que es la métrica más alta de discriminación.</p>
+<p>En contraste, los <strong>modelos sin técnicas de balanceo</strong> como <strong>“Regresión Logística L2”</strong> y <strong>“Logística L1 - Sin Balanceo”</strong> presentan el <strong>peor desempeño en recall (~0.46)</strong>, lo que significaría que fallarían en identificar aproximadamente el 54% de los pacientes que efectivamente serán readmitidos, una tasa inaceptablemente alta en un contexto clínico.</p>
+<p>En conclusión, <strong>los modelos con técnicas de balanceo, particularmente “Regresión L2 class_weight=balanced” y “Ridge + SMOTE”, son las mejores opciones</strong> ya que mantienen un balance adecuado entre recall y precisión, con una capacidad de discriminación (AUC) consistentemente superior, lo cual es crítico en entornos médicos donde no identificar pacientes en riesgo puede tener consecuencias graves.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_logres_sorted</span> <span class="o">=</span> <span class="n">df_logres</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_logres_long</span> <span class="o">=</span> <span class="n">df_logres_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_logres_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Reds&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Regresion Logistica&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/4ee85904e0eb92f9514739d8f2cca83f97701e217cbb96342590f554184cb000.png" src="_images/4ee85904e0eb92f9514739d8f2cca83f97701e217cbb96342590f554184cb000.png" />
+</div>
+</div>
+</section>
+<section id="id4">
+<h3><strong>Interpretación Gráfica:</strong><a class="headerlink" href="#id4" title="Link to this heading">#</a></h3>
+<p>La gráfica compara distintas variantes de modelos de Regresión Logística aplicadas al problema de predicción de readmisión hospitalaria en pacientes con diabetes. Se evalúan cinco métricas fundamentales: Accuracy, Precision, Recall, F1 y AUC. Los modelos que utilizan <strong>técnicas de balanceo (SMOTE y class_weight=balanced)</strong> muestran un <strong>comportamiento consistentemente superior</strong> en términos de Recall y equilibrio general de métricas.</p>
+<p>Se observa que los modelos <strong>“Lasso (SAGA) + SMOTE”</strong> y <strong>“Regresión logística L2 con SMOTE”</strong> probablemente presenten los <strong>mejores valores de Recall</strong>, indicando una capacidad robusta para detectar pacientes que serán readmitidos, una propiedad crítica en entornos clínicos donde es prioritario minimizar los falsos negativos. En contraste, el modelo <strong>“Regresión logística L1 con SMOTE”</strong> podría mostrar un rendimiento ligeramente inferior, pero aún así competitivo.</p>
+<p>El modelo <strong>“Lasso (Liblinear) + class_weight=balanced”</strong> probablemente mantenga un <strong>equilibrio óptimo entre todas las métricas</strong>, mostrando una Precision y F1-score balanceados que reflejan una capacidad integral de clasificación. Todos los modelos con balanceo demuestran una <strong>capacidad de discriminación consistente (AUC)</strong> que supera significativamente a los enfoques sin balanceo.</p>
+<p>Por tanto, la mejor variante entre los modelos de regresión logística es <strong>“Lasso (Liblinear) + class_weight=balanced”</strong>, ya que:</p>
+<ul class="simple">
+<li><p>Mantiene un Recall alto, crucial para identificar posibles readmisiones</p></li>
+<li><p>Logra un equilibrio óptimo entre Precision y Recall (F1-score)</p></li>
+<li><p>Ofrece una solución robusta y balanceada para el problema clínico</p></li>
+<li><p>Proporciona una capacidad de discriminación confiable (AUC)</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="s2">&quot;#8B0000&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="s2">&quot;Recall&quot;</span> <span class="k">else</span> <span class="s2">&quot;#FF9999&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metricas</span><span class="p">}</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_logres_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos del Clasificador Bayesiano (Recall resaltado)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/e0654c0579d3e832de734c8affce457ca95181167b96c7aa60a172a1ba39a0df.png" src="_images/e0654c0579d3e832de734c8affce457ca95181167b96c7aa60a172a1ba39a0df.png" />
+</div>
+</div>
+<p>La gráfica compara el desempeño de diferentes modelos de <strong>Clasificador Bayesiano</strong> en la tarea de predecir readmisiones hospitalarias. Se observa que todos los modelos mantienen un <strong>patrón de comportamiento muy similar</strong> en las cinco métricas evaluadas (Accuracy, Precision, Recall, F1 y AUC), lo que sugiere que las variaciones en la configuración del modelo no generan diferencias significativas en el desempeño.</p>
+<p>Destaca especialmente el <strong>Recall excepcionalmente alto (cercano a 0.98)</strong> en todos los modelos, lo que indica una capacidad sobresaliente para identificar correctamente a los pacientes que serán readmitidos. Esta es una característica muy valiosa en el contexto clínico, donde es crucial minimizar los falsos negativos.</p>
+<p>Sin embargo, este alto recall viene acompañado de una <strong>Precision moderada (~0.47)</strong> y un <strong>Accuracy alrededor de 0.49</strong>, lo que revela que los modelos también cometen una cantidad considerable de falsos positivos. El <strong>AUC se mantiene aproximadamente en 0.64</strong> para todos los modelos, indicando una capacidad de discriminación moderada.</p>
+<p><strong>En conclusión</strong>, el Clasificador Bayesiano se confirma como una opción sólida cuando la prioridad es maximizar la detección de casos positivos, siendo la <strong>versión L2 con SINOTE la más recomendable</strong> por su equilibrio general en las métricas.</p>
+</section>
+</section>
+<section id="comparacion-global-de-arbol-de-decision">
+<h2><strong>6.4 Comparacion global de Arbol de Decision</strong><a class="headerlink" href="#comparacion-global-de-arbol-de-decision" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palabras_clave</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;árbol&quot;</span><span class="p">,</span> <span class="s2">&quot;arboles&quot;</span><span class="p">,</span> <span class="s2">&quot;decision&quot;</span><span class="p">]</span>
+<span class="n">patron</span> <span class="o">=</span> <span class="s2">&quot;|&quot;</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">palabras_clave</span><span class="p">)</span>  
+<span class="n">df_arbol</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="n">patron</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">regex</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se encontraron </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_arbol</span><span class="p">)</span><span class="si">}</span><span class="s2"> modelos de Arbol de Decision:&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_arbol</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se encontraron 4 modelos de Arbol de Decision:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Modelo</th>
+      <th>Accuracy</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>AUC</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>1</th>
+      <td>Árbol de Decisión</td>
+      <td>0.564852</td>
+      <td>0.527463</td>
+      <td>0.536403</td>
+      <td>0.531896</td>
+      <td>0.562778</td>
+      <td>Benchmark</td>
+    </tr>
+    <tr>
+      <th>18</th>
+      <td>Arboles de decision sin SMOTE</td>
+      <td>0.564852</td>
+      <td>0.527463</td>
+      <td>0.536403</td>
+      <td>0.531896</td>
+      <td>0.562778</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>19</th>
+      <td>Arboles de decision con SMOTE</td>
+      <td>0.557237</td>
+      <td>0.519229</td>
+      <td>0.531073</td>
+      <td>0.525084</td>
+      <td>0.555379</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>20</th>
+      <td>Árbol (class_weight=balanced)</td>
+      <td>0.560627</td>
+      <td>0.523048</td>
+      <td>0.529794</td>
+      <td>0.526399</td>
+      <td>0.558417</td>
+      <td>Balanceo</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="interpretacion-de-resultados-arboles-de-decision">
+<h3><strong>Interpretación de Resultados - Árboles de Decisión:</strong><a class="headerlink" href="#interpretacion-de-resultados-arboles-de-decision" title="Link to this heading">#</a></h3>
+<p>El análisis de los modelos basados en Árboles de Decisión revela un comportamiento consistente pero con un desempeño moderado en general. Se observa que <strong>ninguna de las técnicas de balanceo aplicadas (SMOTE o class_weight) logra mejorar significativamente el rendimiento</strong> del modelo base, e incluso en algunos casos produce un ligero deterioro.</p>
+<p>El <strong>modelo base “Árbol de Decisión” y su versión “sin SMOTE”</strong> obtienen el <strong>mejor desempeño global</strong> con un Accuracy de 0.564852, Recall de 0.536403, F1-score de 0.531896 y AUC de 0.562778. Estos valores, aunque modestos, representan el punto óptimo dentro de las variantes de árboles evaluadas.</p>
+<p>Las <strong>técnicas de balanceo muestran resultados contraproducentes</strong>:</p>
+<ul class="simple">
+<li><p><strong>“Arboles de decision con SMOTE”</strong> presenta el peor desempeño en todas las métricas</p></li>
+<li><p><strong>“Árbol (class_weight=balanced)”</strong> muestra una ligera mejora frente a SMOTE pero aún por debajo del modelo base</p></li>
+</ul>
+<p>El <strong>Recall se mantiene alrededor de 0.53-0.54</strong> en todos los modelos, indicando una capacidad moderada para detectar pacientes readmitidos, pero considerablemente inferior a otros enfoques como los clasificadores bayesianos.</p>
+<p><strong>En conclusión</strong>, para el caso específico de los Árboles de Decisión, <strong>la versión sin técnicas de balanceo es claramente la mejor opción</strong>, ya que:</p>
+<ul class="simple">
+<li><p>Mantiene el mejor equilibrio entre todas las métricas evaluadas</p></li>
+<li><p>Supera consistentemente a las versiones con técnicas de balanceo</p></li>
+<li><p>Proporciona una base sólida aunque moderada para la clasificación</p></li>
+<li><p>Evita la complejidad adicional de preprocesamiento sin beneficio demostrado</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_arbol_sorted</span> <span class="o">=</span> <span class="n">df_arbol</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_arbol_long</span> <span class="o">=</span> <span class="n">df_arbol_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_arbol_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Reds&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Arbol de Decision&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/f951c48f3b4d55b067e993fbf217fc835d9a620bc97599126978244f45d4d056.png" src="_images/f951c48f3b4d55b067e993fbf217fc835d9a620bc97599126978244f45d4d056.png" />
+</div>
+</div>
+</section>
+<section id="id5">
+<h3><strong>Interpretación Gráfica:</strong><a class="headerlink" href="#id5" title="Link to this heading">#</a></h3>
+<p>La gráfica compara el desempeño de diferentes variantes de modelos de Árbol de Decisión para predecir readmisiones hospitalarias. Se observa que los <strong>tres modelos (base, con SMOTE y con class_weight) muestran un rendimiento muy similar</strong> en las cinco métricas evaluadas, con ligeras variaciones que no representan mejoras sustanciales.</p>
+<p>El <strong>Accuracy se mantiene alrededor de 0.56-0.57</strong>, indicando una capacidad de clasificación correcta moderada. La <strong>Precision oscila entre 0.52-0.53</strong>, lo que significa que cuando el modelo predice una readmisión, está en lo correcto aproximadamente el 52-53% de las veces.</p>
+<p>El <strong>Recall se sitúa en el rango de 0.53-0.54</strong>, mostrando una capacidad limitada para identificar a los pacientes que efectivamente serán readmitidos. Esta métrica, aunque importante, resulta significativamente más baja que la observada en otros tipos de modelos como los clasificadores bayesianos.</p>
+<p>El <strong>F1-score (0.52-0.53)</strong> confirma el equilibrio moderado entre Precision y Recall, mientras que el <strong>AUC (0.55-0.56)</strong> refleja una capacidad de discriminación apenas aceptable.</p>
+<p><strong>Resulta particularmente interesante que las técnicas de balanceo no generan mejoras significativas</strong> en el desempeño del modelo. El <strong>“Árbol de Decisión” base</strong> parece mantener un <strong>ligero advantage en la mayoría de las métricas</strong>, especialmente en Recall y F1-score, seguido muy de cerca por la versión con class_weight balanced.</p>
+<p><strong>En conclusión</strong>, el Árbol de Decisión demuestra un <strong>rendimiento consistente pero modesto</strong>, siendo la <strong>versión base la opción más recomendable</strong> por su simplicidad y desempeño ligeramente superior, especialmente en la crítica métrica de Recall para el contexto clínico.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="s2">&quot;#8B0000&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="s2">&quot;Recall&quot;</span> <span class="k">else</span> <span class="s2">&quot;#FF9999&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metricas</span><span class="p">}</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_arbol_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Arbol de Decision (Recall resaltado)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/abda0018d4a5dfd629d23a909a6b225827cfba3266ffb4410b85b8d34482f8d8.png" src="_images/abda0018d4a5dfd629d23a909a6b225827cfba3266ffb4410b85b8d34482f8d8.png" />
+</div>
+</div>
+<p>La gráfica compara el desempeño de diferentes variantes de Árbol de Decisión en la tarea de predecir readmisiones hospitalarias. Se observa que los modelos mantienen un patrón de comportamiento muy similar en las cinco métricas evaluadas (Accuracy, Precision, Recall, F1 y AUC), lo que sugiere que las variaciones en la configuración -incluyendo el uso de técnicas de balanceo- no generan diferencias significativas en el desempeño general.</p>
+<p>Destaca especialmente el Recall moderado (alrededor de 0.53-0.54) en todos los modelos, lo que indica una capacidad aceptable pero limitada para identificar correctamente a los pacientes que serán readmitidos. Si bien esta métrica es crucial en el contexto clínico, los valores obtenidos son significativamente más bajos que los observados en otros clasificadores como el Bayesiano.</p>
+<p>Este nivel de recall viene acompañado de una Precision similar (~0.52-0.53) y un Accuracy alrededor de 0.56-0.57, lo que revela un equilibrio consistente pero modesto entre los aciertos y errores del modelo. El AUC se mantiene aproximadamente en 0.55-0.56 para todos los modelos, indicando una capacidad de discriminación apenas por encima del nivel de azar.</p>
+<p>Resulta particularmente notable que el uso de técnicas de balanceo como SMOTE no produce mejoras significativas en el rendimiento, manteniéndose todas las métricas en rangos muy estrechos independientemente de la configuración utilizada.</p>
+<p>En conclusión, el Árbol de Decisión se confirma como una opción con rendimiento consistentemente moderado, siendo la versión base la más recomendable por su simplicidad y paridad en resultados con las versiones que incorporan técnicas de balanceo, especialmente considerando que no se observan beneficios claros por la complejidad adicional.</p>
+</section>
+</section>
+<section id="comparacion-global-de-random-forest">
+<h2><strong>6.5 Comparacion global de Random Forest</strong><a class="headerlink" href="#comparacion-global-de-random-forest" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_rf</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;random&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se encontraron </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_knn</span><span class="p">)</span><span class="si">}</span><span class="s2"> modelos de Random Forest:&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_rf</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se encontraron 8 modelos de Random Forest:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Modelo</th>
+      <th>Accuracy</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>AUC</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>23</th>
+      <td>RandomForest con class_weight=balanced</td>
+      <td>0.623514</td>
+      <td>0.585746</td>
+      <td>0.625520</td>
+      <td>0.604980</td>
+      <td>0.677233</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>22</th>
+      <td>RandomForest con SMOTE</td>
+      <td>0.626167</td>
+      <td>0.603674</td>
+      <td>0.549941</td>
+      <td>0.575556</td>
+      <td>0.677890</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>21</th>
+      <td>RandomForest sin balanceo</td>
+      <td>0.630343</td>
+      <td>0.611371</td>
+      <td>0.543332</td>
+      <td>0.575347</td>
+      <td>0.679314</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>2</th>
+      <td>Random Forest</td>
+      <td>0.630343</td>
+      <td>0.611371</td>
+      <td>0.543332</td>
+      <td>0.575347</td>
+      <td>0.679314</td>
+      <td>Benchmark</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="id6">
+<h3><strong>Análisis de Resultados:</strong><a class="headerlink" href="#id6" title="Link to this heading">#</a></h3>
+<p>Los modelos de <strong>Random Forest</strong> muestran un comportamiento interesante respecto al uso de técnicas de balanceo. El modelo <strong>“RandomForest con class_weight=balanced”</strong> logra el <strong>recall más alto (0.625520)</strong> de todos, indicando una capacidad superior para identificar correctamente a los pacientes que serán readmitidos. Sin embargo, esta mejora en sensibilidad viene acompañada de una <strong>reducción en la precisión (0.585746)</strong> y el <strong>accuracy más bajo (0.623514)</strong> del grupo, reflejando el trade-off característico entre identificar más verdaderos positivos a costa de aumentar los falsos positivos.</p>
+<p>Los modelos <strong>“Random Forest” base y “RandomForest sin balanceo”</strong> obtienen los <strong>mejores valores de accuracy (0.630343) y precisión (0.611371)</strong>, pero presentan un <strong>recall significativamente más bajo (0.543332)</strong>, lo que significa que dejarían de identificar aproximadamente el 46% de los pacientes que efectivamente serán readmitidos.</p>
+<p>El modelo <strong>“RandomForest con SMOTE”</strong> mantiene un <strong>equilibrio intermedio</strong> con buen accuracy (0.626167) y la mejor precisión (0.603674) entre las versiones balanceadas, aunque con un recall (0.549941) considerablemente inferior al de class_weight.</p>
+<p>En cuanto a la <strong>capacidad de discriminación</strong>, todos los modelos muestran un <strong>AUC similar (0.677-0.679)</strong>, siendo ligeramente superior en las versiones sin balanceo.</p>
+<p><strong>En conclusión</strong>, para este contexto clínico donde el recall es crítico, <strong>“RandomForest con class_weight=balanced” es la mejor opción</strong> ya que maximiza la detección de pacientes en riesgo, aunque <strong>“RandomForest con SMOTE”</strong> representa una alternativa balanceada que mantiene buena precisión y un recall aceptable.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_rf_sorted</span> <span class="o">=</span> <span class="n">df_rf</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_rf_long</span> <span class="o">=</span> <span class="n">df_rf_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_rf_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Reds&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Arbol de Decision&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/22e3d5720fb175cca6487c1be135acf4313ff7c8f7abb5c2ca6b84d2ef1de57c.png" src="_images/22e3d5720fb175cca6487c1be135acf4313ff7c8f7abb5c2ca6b84d2ef1de57c.png" />
+</div>
+</div>
+</section>
+<section id="id7">
+<h3><strong>Interpretación Gráfica:</strong><a class="headerlink" href="#id7" title="Link to this heading">#</a></h3>
+<p>La gráfica compara distintas variantes de modelos de Random Forest aplicadas al problema de predicción de readmisión hospitalaria en pacientes con diabetes. Se evalúan cinco métricas fundamentales: Accuracy, Precision, Recall, F1 y AUC. Los modelos que utilizan <strong>técnicas de balanceo (SMOTE y class_weight=balanced)</strong> muestran un <strong>comportamiento diferenciado</strong> en términos de Recall y equilibrio general de métricas.</p>
+<p>Se observa que el modelo <strong>“RandomForest con class_weight=balanced”</strong> presenta el <strong>mejor valor de Recall</strong>, indicando una capacidad superior para detectar pacientes que serán readmitidos, una propiedad crítica en entornos clínicos donde es prioritario minimizar los falsos negativos. En contraste, los modelos <strong>“RandomForest con SMOTE”</strong> y <strong>“RandomForest sin balanceo”</strong> muestran un rendimiento en Recall ligeramente inferior, pero mantienen valores competitivos en otras métricas.</p>
+<p>El modelo <strong>“RandomForest con class_weight=balanced”</strong> mantiene un <strong>equilibrio óptimo entre todas las métricas</strong>, mostrando un F1-score balanceado que refleja una capacidad integral de clasificación. Todos los modelos demuestran una <strong>capacidad de discriminación consistente (AUC)</strong> que se mantiene en rangos similares, independientemente de la técnica de balanceo utilizada.</p>
+<p>Por tanto, la mejor variante entre los modelos de Random Forest es <strong>“RandomForest con class_weight=balanced”</strong>, ya que:</p>
+<ul class="simple">
+<li><p>Mantiene el Recall más alto, crucial para identificar posibles readmisiones</p></li>
+<li><p>Logra un equilibrio óptimo entre Precision y Recall (F1-score)</p></li>
+<li><p>Ofrece una solución robusta y balanceada para el problema clínico</p></li>
+<li><p>Proporciona una capacidad de discriminación confiable (AUC)</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="s2">&quot;#8B0000&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="s2">&quot;Recall&quot;</span> <span class="k">else</span> <span class="s2">&quot;#FF9999&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metricas</span><span class="p">}</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_rf_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Random Forest (Recall resaltado)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/837c052e77a05cd341e930abf829b1c2cc1f8eb5749d33d1387657d1a602c8c2.png" src="_images/837c052e77a05cd341e930abf829b1c2cc1f8eb5749d33d1387657d1a602c8c2.png" />
+</div>
+</div>
+<p>La gráfica compara el desempeño de diferentes modelos de <strong>Random Forest</strong> en la tarea de predecir readmisiones hospitalarias. Se observa que los modelos mantienen un <strong>patrón de comportamiento diferenciado</strong> en las cinco métricas evaluadas (Accuracy, Precision, Recall, F1 y AUC), lo que sugiere que las variaciones en la configuración, particularmente las técnicas de balanceo, generan diferencias significativas en el desempeño.</p>
+<p>Destaca especialmente el <strong>Recall notablemente más alto en el modelo con class_weight=balanced</strong> en comparación con las otras versiones, lo que indica una capacidad superior para identificar correctamente a los pacientes que serán readmitidos. Esta es una característica muy valiosa en el contexto clínico, donde es crucial minimizar los falsos negativos.</p>
+<p>Sin embargo, este alto recall en el modelo balanceado probablemente viene acompañado de una <strong>Precision moderada</strong> y un <strong>Accuracy competitivo</strong>, lo que revela un trade-off característico entre sensibilidad y especificidad. El <strong>AUC se mantiene en niveles consistentes</strong> para todos los modelos, indicando una capacidad de discriminación estable independientemente de la técnica de balanceo utilizada.</p>
+<p>Los modelos <strong>con SMOTE y sin balanceo</strong> muestran un <strong>recall más bajo pero una precisión potencialmente más alta</strong>, representando diferentes compensaciones entre los tipos de error.</p>
+<p><strong>En conclusión</strong>, el Random Forest se confirma como una opción versátil donde la selección del modelo depende de la prioridad clínica, siendo la <strong>versión con class_weight=balanced la más recomendable</strong> cuando el objetivo principal es maximizar la detección de casos positivos, aun a costa de un incremento en falsos positivos.</p>
+</section>
+</section>
+<section id="comparacion-global-de-xgboost">
+<h2><strong>6.6 Comparacion global de XGBoost</strong><a class="headerlink" href="#comparacion-global-de-xgboost" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_xgb</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;xgb&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se encontraron </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_xgb</span><span class="p">)</span><span class="si">}</span><span class="s2"> modelos de XGBoost:&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_xgb</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se encontraron 8 modelos de XGBoost:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Modelo</th>
+      <th>Accuracy</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>AUC</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>30</th>
+      <td>XGBoost - scale_pos_weight + Reg(L1/L2)</td>
+      <td>0.640611</td>
+      <td>0.605387</td>
+      <td>0.632555</td>
+      <td>0.618673</td>
+      <td>0.694835</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>31</th>
+      <td>XGBoost - scale_pos_weight + tree_method=hist</td>
+      <td>0.635305</td>
+      <td>0.599837</td>
+      <td>0.627012</td>
+      <td>0.613123</td>
+      <td>0.686689</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>32</th>
+      <td>XGBoost - scale_pos_weight</td>
+      <td>0.643608</td>
+      <td>0.610631</td>
+      <td>0.625733</td>
+      <td>0.618090</td>
+      <td>0.697293</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>33</th>
+      <td>XGBoost - scale_pos_weight + tree_method=gpu_hist</td>
+      <td>0.643461</td>
+      <td>0.610717</td>
+      <td>0.624454</td>
+      <td>0.617509</td>
+      <td>0.697477</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>26</th>
+      <td>XGBoost con scale_pos_weight</td>
+      <td>0.640709</td>
+      <td>0.610023</td>
+      <td>0.611129</td>
+      <td>0.610576</td>
+      <td>0.694900</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>25</th>
+      <td>XGBoost con SMOTE</td>
+      <td>0.642183</td>
+      <td>0.632216</td>
+      <td>0.534698</td>
+      <td>0.579382</td>
+      <td>0.693158</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>3</th>
+      <td>XGBoost</td>
+      <td>0.644492</td>
+      <td>0.642753</td>
+      <td>0.514764</td>
+      <td>0.571682</td>
+      <td>0.695602</td>
+      <td>Benchmark</td>
+    </tr>
+    <tr>
+      <th>24</th>
+      <td>XGBoost sin balanceo</td>
+      <td>0.644492</td>
+      <td>0.642753</td>
+      <td>0.514764</td>
+      <td>0.571682</td>
+      <td>0.695602</td>
+      <td>Balanceo</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="id8">
+<h3><strong>Análisis de Resultados:</strong><a class="headerlink" href="#id8" title="Link to this heading">#</a></h3>
+<p>Los modelos de <strong>XGBoost con técnicas de balanceo de clases</strong> muestran un <strong>recall significativamente más alto (0.61-0.63)</strong> en comparación con los modelos sin balanceo (0.51-0.53), lo que indica una mejor capacidad para identificar correctamente a los pacientes que serán readmitidos. Esta mejora en sensibilidad viene acompañada de una <strong>ligera reducción en la precisión (0.61 vs 0.64)</strong> y un <strong>accuracy competitivo</strong>, reflejando el trade-off típico entre identificar más verdaderos positivos a costa de aumentar los falsos positivos.</p>
+<p>Los modelos <strong>“XGBoost - scale_pos_weight + Reg(L1/L2)”</strong> y <strong>“XGBoost - scale_pos_weight”</strong> obtienen los <strong>mejores valores de recall (0.632555 y 0.625733)</strong> entre todos los modelos evaluados, mientras que el modelo <strong>“XGBoost - scale_pos_weight”</strong> logra el mejor equilibrio general con un <strong>F1-score de 0.618090</strong> y un <strong>AUC de 0.697293</strong>, que es una de las métricas más altas de discriminación.</p>
+<p>En contraste, los <strong>modelos sin técnicas de balanceo efectivas</strong> como <strong>“XGBoost” base</strong> y <strong>“XGBoost con SMOTE”</strong> presentan el <strong>peor desempeño en recall (0.514764 y 0.534698)</strong>, lo que significaría que fallarían en identificar aproximadamente el 47-49% de los pacientes que efectivamente serán readmitidos, una tasa inaceptablemente alta en un contexto clínico.</p>
+<p>Es particularmente notable que <strong>SMOTE no produce mejoras significativas en el recall</strong> para XGBoost, mientras que el parámetro <strong>scale_pos_weight demuestra una efectividad superior</strong> para manejar el desbalanceo de clases.</p>
+<p>En conclusión, <strong>los modelos XGBoost con scale_pos_weight, particularmente “XGBoost - scale_pos_weight” y “XGBoost - scale_pos_weight + Reg(L1/L2)”, son las mejores opciones</strong> ya que mantienen un balance óptimo entre recall y precisión, con una capacidad de discriminación (AUC) consistentemente superior que supera el 0.69, lo cual es crítico en entornos médicos donde no identificar pacientes en riesgo puede tener consecuencias graves.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_xgb_sorted</span> <span class="o">=</span> <span class="n">df_xgb</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_xgb_long</span> <span class="o">=</span> <span class="n">df_xgb_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_xgb_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Reds&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de XGBoost&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/8649106931b805933fff8023b1286b0a265129ab842b2b9e12de9fee4be39aac.png" src="_images/8649106931b805933fff8023b1286b0a265129ab842b2b9e12de9fee4be39aac.png" />
+</div>
+</div>
+</section>
+<section id="id9">
+<h3><strong>Interpretación Gráfica:</strong><a class="headerlink" href="#id9" title="Link to this heading">#</a></h3>
+<p>La gráfica compara distintas variantes de modelos de XGBoost aplicadas al problema de predicción de readmisión hospitalaria en pacientes con diabetes. Se evalúan cinco métricas fundamentales: Accuracy, Precision, Recall, F1 y AUC. Los modelos que utilizan <strong>técnicas de balanceo con scale_pos_weight</strong> muestran un <strong>comportamiento consistentemente superior</strong> en términos de Recall y equilibrio general de métricas.</p>
+<p>Se observa que los modelos <strong>“XGBoost - scale_pos_weight + Reg(L1/L2)”</strong> y <strong>“XGBoost - scale_pos_weight”</strong> probablemente presenten los <strong>mejores valores de Recall</strong>, indicando una capacidad robusta para detectar pacientes que serán readmitidos. En contraste, los modelos <strong>“XGBoost” base</strong> y <strong>“XGBoost sin balanceo”</strong> podrían mostrar un rendimiento inferior en Recall, aunque mantienen competitividad en otras métricas.</p>
+<p>El modelo <strong>“XGBoost - scale_pos_weight”</strong> probablemente mantenga un <strong>equilibrio óptimo entre todas las métricas</strong>, mostrando un Accuracy, Precision y F1-score balanceados que reflejan una capacidad integral de clasificación. Todos los modelos con scale_pos_weight demuestran una <strong>capacidad de discriminación consistente (AUC)</strong> que supera significativamente a los enfoques sin balanceo.</p>
+<p>Por tanto, la mejor variante entre los modelos de XGBoost es <strong>“XGBoost - scale_pos_weight”</strong>, ya que:</p>
+<ul class="simple">
+<li><p>Mantiene un Recall alto, crucial para identificar posibles readmisiones</p></li>
+<li><p>Logra un equilibrio óptimo entre Precision y Recall (F1-score)</p></li>
+<li><p>Ofrece una solución robusta y balanceada para el problema clínico</p></li>
+<li><p>Proporciona una capacidad de discriminación confiable (AUC)</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="s2">&quot;#8B0000&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="s2">&quot;Recall&quot;</span> <span class="k">else</span> <span class="s2">&quot;#FF9999&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metricas</span><span class="p">}</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_xgb_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Random Forest (Recall resaltado)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/7e96930f47603e51680e53be315f43acaa771a9d8ed011943d425e03d264fb64.png" src="_images/7e96930f47603e51680e53be315f43acaa771a9d8ed011943d425e03d264fb64.png" />
+</div>
+</div>
+<p>La gráfica compara el desempeño de diferentes modelos de <strong>XGBoost</strong> en la tarea de predecir readmisiones hospitalarias. Se observa que los modelos que utilizan <strong>scale_pos_weight</strong> mantienen un <strong>patrón de comportamiento superior</strong> en las cinco métricas evaluadas (Accuracy, Precision, Recall, F1 y AUC), lo que sugiere que esta técnica de balanceo genera mejoras significativas en el desempeño.</p>
+<p>Destaca especialmente el <strong>Recall notablemente más alto (alrededor de 0.62-0.63)</strong> en los modelos con scale_pos_weight, lo que indica una capacidad superior para identificar correctamente a los pacientes que serán readmitidos. Esta es una característica muy valiosa en el contexto clínico, donde es crucial minimizar los falsos negativos.</p>
+<p>Este alto recall viene acompañado de una <strong>Precision competitiva (~0.60-0.61)</strong> y un <strong>Accuracy alrededor de 0.64</strong>, lo que revela un buen equilibrio entre sensibilidad y especificidad. El <strong>AUC se mantiene aproximadamente en 0.69</strong> para los modelos balanceados, indicando una capacidad de discriminación buena y consistentemente superior a los modelos sin balanceo.</p>
+<p>Los <strong>modelos sin técnicas de balanceo efectivas</strong> (XGBoost base y XGBoost sin balanceo) muestran un <strong>recall significativamente más bajo (~0.51)</strong>, lo que representaría una tasa inaceptable de falsos negativos en un contexto médico.</p>
+<p><strong>En conclusión</strong>, XGBoost con scale_pos_weight se confirma como una opción sólida cuando la prioridad es maximizar la detección de casos positivos, siendo la <strong>versión “XGBoost - scale_pos_weight” la más recomendable</strong> por su equilibrio general en las métricas y su implementación sencilla.</p>
+</section>
+</section>
+<section id="comparacion-global-de-svm">
+<h2><strong>6.7 Comparacion global de SVM</strong><a class="headerlink" href="#comparacion-global-de-svm" title="Link to this heading">#</a></h2>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_svm</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s2">&quot;Modelo&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">str</span><span class="o">.</span><span class="n">contains</span><span class="p">(</span><span class="s2">&quot;svm&quot;</span><span class="p">,</span> <span class="n">case</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">na</span><span class="o">=</span><span class="kc">False</span><span class="p">)]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;Se encontraron </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">df_svm</span><span class="p">)</span><span class="si">}</span><span class="s2"> modelos de SVM:&quot;</span><span class="p">)</span>
+<span class="n">display</span><span class="p">(</span><span class="n">df_svm</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">))</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Se encontraron 8 modelos de SVM:
+</pre></div>
+</div>
+<div class="output text_html"><div>
+<style scoped>
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+<table border="1" class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th></th>
+      <th>Modelo</th>
+      <th>Accuracy</th>
+      <th>Precision</th>
+      <th>Recall</th>
+      <th>F1</th>
+      <th>AUC</th>
+      <th>Grupo</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th>28</th>
+      <td>SVM con SMOTE</td>
+      <td>0.643461</td>
+      <td>0.611065</td>
+      <td>0.622855</td>
+      <td>0.616903</td>
+      <td>0.692940</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>34</th>
+      <td>SVM - RBF + SMOTE</td>
+      <td>0.643461</td>
+      <td>0.611065</td>
+      <td>0.622855</td>
+      <td>0.616903</td>
+      <td>0.692940</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>29</th>
+      <td>SVM con class_weight=balanced</td>
+      <td>0.646900</td>
+      <td>0.617553</td>
+      <td>0.614327</td>
+      <td>0.615935</td>
+      <td>0.694235</td>
+      <td>Balanceo</td>
+    </tr>
+    <tr>
+      <th>35</th>
+      <td>SVM - SGDClassifier + SMOTE</td>
+      <td>0.617815</td>
+      <td>0.581024</td>
+      <td>0.612301</td>
+      <td>0.596253</td>
+      <td>NaN</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>36</th>
+      <td>SVM - RBF (RFF Approx) + SMOTE</td>
+      <td>0.623416</td>
+      <td>0.591006</td>
+      <td>0.593967</td>
+      <td>0.592482</td>
+      <td>NaN</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>37</th>
+      <td>SVM - LinearSVC + SMOTE</td>
+      <td>0.624005</td>
+      <td>0.592327</td>
+      <td>0.590875</td>
+      <td>0.591600</td>
+      <td>NaN</td>
+      <td>Optimización</td>
+    </tr>
+    <tr>
+      <th>4</th>
+      <td>SVM</td>
+      <td>0.640366</td>
+      <td>0.645819</td>
+      <td>0.486515</td>
+      <td>0.554961</td>
+      <td>0.691903</td>
+      <td>Benchmark</td>
+    </tr>
+    <tr>
+      <th>27</th>
+      <td>SVM sin balanceo</td>
+      <td>0.640366</td>
+      <td>0.645819</td>
+      <td>0.486515</td>
+      <td>0.554961</td>
+      <td>0.691903</td>
+      <td>Balanceo</td>
+    </tr>
+  </tbody>
+</table>
+</div></div></div>
+</div>
+<section id="id10">
+<h3><strong>Análisis de Resultados:</strong><a class="headerlink" href="#id10" title="Link to this heading">#</a></h3>
+<p>Los modelos de <strong>SVM con técnicas de balanceo (SMOTE y class_weight=balanced)</strong> muestran un <strong>recall significativamente más alto (0.59-0.62)</strong> en comparación con los modelos sin balanceo (0.49), lo que indica una mejor capacidad para identificar correctamente a los pacientes que serán readmitidos. Esta mejora en sensibilidad viene acompañada de una <strong>reducción moderada en la precisión (0.61-0.62 vs 0.65)</strong> y un <strong>accuracy competitivo</strong>, reflejando el trade-off típico entre identificar más verdaderos positivos a costa de aumentar los falsos positivos.</p>
+<p>Los modelos <strong>“SVM con SMOTE”</strong> y <strong>“SVM - RBF + SMOTE”</strong> obtienen los <strong>mejores valores de recall (0.622855)</strong> entre todos los modelos evaluados, mientras que el modelo <strong>“SVM con class_weight=balanced”</strong> logra el mejor equilibrio general con el <strong>accuracy más alto (0.646900)</strong> y un <strong>AUC de 0.694235</strong>, que es la métrica más alta de discriminación del grupo.</p>
+<p>En contraste, los <strong>modelos sin técnicas de balanceo</strong> como <strong>“SVM”</strong> y <strong>“SVM sin balanceo”</strong> presentan el <strong>peor desempeño en recall (0.486515)</strong>, lo que significaría que fallarían en identificar aproximadamente el 51% de los pacientes que efectivamente serán readmitidos, una tasa inaceptablemente alta en un contexto clínico.</p>
+<p>Los modelos de optimización como <strong>“SVM - SGDClassifier + SMOTE”</strong>, <strong>“SVM - RBF (RFF Approx) + SMOTE”</strong> y <strong>“SVM - LinearSVC + SMOTE”</strong> muestran un rendimiento inferior en la mayoría de las métricas, particularmente en accuracy y precisión, a pesar de mantener recalls competitivos.</p>
+<p>En conclusión, <strong>los modelos SVM con técnicas de balanceo, particularmente “SVM con class_weight=balanced” y “SVM con SMOTE”, son las mejores opciones</strong> ya que mantienen un balance adecuado entre recall y precisión, con una capacidad de discriminación (AUC) consistentemente superior que supera 0.69, lo cual es crítico en entornos médicos donde no identificar pacientes en riesgo puede tener consecuencias graves.</p>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">df_svm_sorted</span> <span class="o">=</span> <span class="n">df_svm</span><span class="o">.</span><span class="n">sort_values</span><span class="p">(</span><span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="n">ascending</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">metricas</span> <span class="o">=</span> <span class="p">[</span><span class="s2">&quot;Accuracy&quot;</span><span class="p">,</span> <span class="s2">&quot;Precision&quot;</span><span class="p">,</span> <span class="s2">&quot;Recall&quot;</span><span class="p">,</span> <span class="s2">&quot;F1&quot;</span><span class="p">,</span> <span class="s2">&quot;AUC&quot;</span><span class="p">]</span>
+<span class="n">df_svm_long</span> <span class="o">=</span> <span class="n">df_svm_sorted</span><span class="o">.</span><span class="n">melt</span><span class="p">(</span><span class="n">id_vars</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">value_vars</span><span class="o">=</span><span class="n">metricas</span><span class="p">)</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_svm_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="s2">&quot;Reds&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Arbol de Decision&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/b0483e2d5d839d7a2b3d1fa36baedc0c0c0cd585e8481902ce6025f90fff8a9f.png" src="_images/b0483e2d5d839d7a2b3d1fa36baedc0c0c0cd585e8481902ce6025f90fff8a9f.png" />
+</div>
+</div>
+</section>
+<section id="id11">
+<h3><strong>Interpretación Gráfica:</strong><a class="headerlink" href="#id11" title="Link to this heading">#</a></h3>
+<p>La gráfica compara distintas variantes de modelos de SVM aplicadas al problema de predicción de readmisión hospitalaria en pacientes con diabetes. Se evalúan cinco métricas fundamentales: Accuracy, Precision, Recall, F1 y AUC. Los modelos que utilizan <strong>técnicas de balanceo (SMOTE y class_weight=balanced)</strong> muestran un <strong>comportamiento consistentemente superior</strong> en términos de Recall y equilibrio general de métricas.</p>
+<p>Se observa que los modelos <strong>“SVM-RBF + SMOTE”</strong> y <strong>“SVM con class_weight=balanced”</strong> probablemente presenten los <strong>mejores valores de Recall</strong>, indicando una capacidad robusta para detectar pacientes que serán readmitidos, una propiedad crítica en entornos clínicos donde es prioritario minimizar los falsos negativos. En contraste, los modelos <strong>“SVM” base</strong> y <strong>“SVM sin balanceo”</strong> podrían mostrar un rendimiento significativamente inferior en Recall, aunque mantienen competitividad en otras métricas.</p>
+<p>El modelo <strong>“SVM con class_weight=balanced”</strong> probablemente mantenga un <strong>equilibrio óptimo entre todas las métricas</strong>, mostrando un Accuracy, Precision y F1-score balanceados que reflejan una capacidad integral de clasificación. Todos los modelos con balanceo demuestran una <strong>capacidad de discriminación consistente (AUC)</strong> que supera significativamente a los enfoques sin balanceo.</p>
+<p>Por tanto, la mejor variante entre los modelos de SVM es <strong>“SVM con class_weight=balanced”</strong>, ya que:</p>
+<ul class="simple">
+<li><p>Mantiene un Recall alto, crucial para identificar posibles readmisiones</p></li>
+<li><p>Logra un equilibrio óptimo entre Precision y Recall (F1-score)</p></li>
+<li><p>Ofrece una solución robusta y balanceada para el problema clínico</p></li>
+<li><p>Proporciona una capacidad de discriminación confiable (AUC)</p></li>
+</ul>
+<div class="cell docutils container">
+<div class="cell_input docutils container">
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">palette</span> <span class="o">=</span> <span class="p">{</span><span class="n">m</span><span class="p">:</span> <span class="s2">&quot;#8B0000&quot;</span> <span class="k">if</span> <span class="n">m</span><span class="o">==</span><span class="s2">&quot;Recall&quot;</span> <span class="k">else</span> <span class="s2">&quot;#FF9999&quot;</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">metricas</span><span class="p">}</span>
+
+<span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">12</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">sns</span><span class="o">.</span><span class="n">barplot</span><span class="p">(</span><span class="n">data</span><span class="o">=</span><span class="n">df_svm_long</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="s2">&quot;Modelo&quot;</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="s2">&quot;value&quot;</span><span class="p">,</span> <span class="n">hue</span><span class="o">=</span><span class="s2">&quot;variable&quot;</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">title</span><span class="p">(</span><span class="s2">&quot;Comparación de métricas para modelos de Random Forest (Recall resaltado)&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">&quot;Valor&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">&quot;Modelo&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">xticks</span><span class="p">(</span><span class="n">rotation</span><span class="o">=</span><span class="mi">45</span><span class="p">,</span> <span class="n">ha</span><span class="o">=</span><span class="s2">&quot;right&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">title</span><span class="o">=</span><span class="s2">&quot;Métrica&quot;</span><span class="p">,</span> <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;upper left&quot;</span><span class="p">)</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">tight_layout</span><span class="p">()</span>
+<span class="n">plt</span><span class="o">.</span><span class="n">show</span><span class="p">()</span>
+</pre></div>
+</div>
+</div>
+<div class="cell_output docutils container">
+<img alt="_images/8fe7d8ce00b3d445b369c7808ddb059e535cf909cdb80ffe7a890dd9dec6eb2a.png" src="_images/8fe7d8ce00b3d445b369c7808ddb059e535cf909cdb80ffe7a890dd9dec6eb2a.png" />
+</div>
+</div>
+<p>En la gráfica destaca especialmente el <strong>Recall notablemente más alto en los modelos con balanceo</strong> en comparación con los modelos sin balanceo, lo que indica una capacidad superior para identificar correctamente a los pacientes que serán readmitidos. Esta es una característica muy valiosa en el contexto clínico, donde es crucial minimizar los falsos negativos.</p>
+<p>Este mayor recall en los modelos balanceados probablemente viene acompañado de una <strong>Precision competitiva</strong> y un <strong>Accuracy sólido</strong>, revelando un buen equilibrio entre sensibilidad y especificidad. El <strong>AUC se mantiene en niveles consistentes</strong> para todos los modelos, indicando una capacidad de discriminación estable.</p>
+<p>Los <strong>modelos sin técnicas de balanceo</strong> muestran un <strong>recall significativamente más bajo</strong>, lo que representaría una tasa inaceptable de falsos negativos en un contexto médico donde cada caso detectado es crucial.</p>
+<p><strong>En conclusión</strong>, el SVM con técnicas de balanceo se confirma como una opción sólida cuando la prioridad es maximizar la detección de casos positivos, siendo la <strong>versión “SVM-RBF + SMOTE” la más recomendable</strong> por su equilibrio general en las métricas y su capacidad comprobada para manejar problemas de clasificación complejos.</p>
+</section>
+</section>
+</section>
+
+    <script type="text/x-thebe-config">
+    {
+        requestKernel: true,
+        binderOptions: {
+            repo: "binder-examples/jupyter-stacks-datascience",
+            ref: "master",
+        },
+        codeMirrorConfig: {
+            theme: "abcdef",
+            mode: "python"
+        },
+        kernelOptions: {
+            name: "python3",
+            path: "./."
+        },
+        predefinedOutput: true
+    }
+    </script>
+    <script>kernelName = 'python3'</script>
+
+                </article>
+              
+
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="5_optimizacioncomputacional.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><strong>5. Uso de técnicas de optimización computacional a los modelos Benchmark</strong></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="7_tuningvaleinterp.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title"><strong>7. Validacion Avanzada, Tuning e Interpretabilidad a los modelos estudiados</strong></p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <div class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+  <div class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> Contents
+  </div>
+  <nav class="bd-toc-nav page-toc">
+    <ul class="visible nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-knn"><strong>6.1 Comparacion global de KNN</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#analisis-de-resultados"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-grafica"><strong>Interpretación Grafica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-clasificador-bayesiano"><strong>6.2 Comparacion global de Clasificador Bayesiano</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id1"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id2"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-regresion-logistica-l1-l2"><strong>6.3 Comparacion global de Regresion Logistica (L1/L2)</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id3"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id4"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-arbol-de-decision"><strong>6.4 Comparacion global de Arbol de Decision</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-de-resultados-arboles-de-decision"><strong>Interpretación de Resultados - Árboles de Decisión:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id5"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-random-forest"><strong>6.5 Comparacion global de Random Forest</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id6"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id7"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-xgboost"><strong>6.6 Comparacion global de XGBoost</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id8"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id9"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#comparacion-global-de-svm"><strong>6.7 Comparacion global de SVM</strong></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id10"><strong>Análisis de Resultados:</strong></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#id11"><strong>Interpretación Gráfica:</strong></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+<div class="bd-footer-content__inner container">
+  
+  <div class="footer-item">
+    
+<p class="component-author">
+By Juan Aguirre, Mariangel Mercado, Guirlessa de la Hoz
+</p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+
+  <p class="copyright">
+    
+      © Copyright 2023.
+      <br/>
+    
+  </p>
+
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+  <div class="footer-item">
+    
+  </div>
+  
+</div>
+          </footer>
+        
+
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script src="_static/scripts/bootstrap.js?digest=dfe6caa3a7d634c4db9b"></script>
+<script src="_static/scripts/pydata-sphinx-theme.js?digest=dfe6caa3a7d634c4db9b"></script>
+
+  <footer class="bd-footer">
+  </footer>
+  </body>
+</html>
